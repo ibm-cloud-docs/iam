@@ -128,10 +128,15 @@ The following is a list of services that you can add to a network zone as a serv
 | IAM User Management | Account Management | `user-management` |
 | [{{site.data.keyword.atracker_short}}](/docs/iam?topic=iam-at_events_cbr) | IAM-enabled |  `logdnaat` |
 | [{{site.data.keyword.appconfig_short}}](/docs/app-configuration?topic=app-configuration-ac-restrict-access-cbr) | IAM-enabled | `apprapp` |
+| Billing | IAM-enabled | `billing` |
 | Catalog Management Service | IAM-enabled | `globalcatalog-collection` |
 | Cloud {{site.data.keyword.block_storage_is_short}} | IAM-enabled | |
+| Cloud Logs | IAM-enabled | logs |
+| Cloud Monitoring | IAM-enabled | sysdig-monitor |
 | [Cloud {{site.data.keyword.cos_short}}](/docs/cloud-object-storage?topic=cloud-object-storage-setting-a-firewall) | IAM-enabled | `cloud-object-storage` |
+| Cloudant | IAM-enabled | cloudantnosqldb |
 | [{{site.data.keyword.codeengineshort}}](/docs/codeengine?topic=codeengine-cbr) | IAM-enabled | `codeengine` |
+| Compliance Manager | IAM-enabled | compliance |
 | [{{site.data.keyword.databases-for-cassandra}}](/docs/cloud-databases?topic=cloud-databases-cbr) | IAM-enabled | `databases-for-cassandra` |
 | [{{site.data.keyword.databases-for-elasticsearch}}](/docs/cloud-databases?topic=cloud-databases-cbr) | IAM-enabled | `databases-for-elasticsearch` |
 | [{{site.data.keyword.databases-for-mongodb}}](/docs/cloud-databases?topic=cloud-databases-cbr) | IAM-enabled | `databases-for-mongodb` |
@@ -141,11 +146,15 @@ The following is a list of services that you can add to a network zone as a serv
 | {{site.data.keyword.dl_short}} | IAM-enabled | `directlink` |
 | [{{site.data.keyword.en_short}}](/docs/event-notifications?topic=event-notifications-en-access-control-cbr) | IAM-enabled | `event-notifications` |
 | [{{site.data.keyword.messagehub}}](/docs/EventStreams?topic=EventStreams-restrict_access#configuring_cbr) | IAM-enabled | `messagehub` |
+| IBM Cloud Logs Routing | IAM-enabled | logs-router |
+| IBM Cloud Projects | IAM-enabled | project |
+| logdna | IAM-enabled | logdna |
 | [{{site.data.keyword.containershort}}](/docs/containers?topic=containers-cbr&interface=ui) / [{{site.data.keyword.redhat_openshift_notm}}](/docs/openshift?topic=openshift-cbr&interface=ui) | IAM-enabled | `containers-kubernetes`|
 | [{{site.data.keyword.messages-for-rabbitmq}}](/docs/cloud-databases?topic=cloud-databases-cbr)  | IAM-enabled | `messages-for-rabbitmq` |
 | {{site.data.keyword.secrets-manager_short}} | IAM-enabled | `secrets-manager` |
 | [VPC Infrastructure Services](/docs/vpc?topic=vpc-cbr&interface=cli#network-zone) | IAM-enabled | |
 | [{{site.data.keyword.bpshort}}](/docs/schematics?topic=schematics-access-control-cbr&interface=ui) | IAM-enabled | `schematics` |
+| Security and Compliance Center Workload Protection | IAM-enabled | sysdig-secure |
 | [Toolchain](/docs/ContinuousDelivery?topic=ContinuousDelivery-pipeline-subnet-ranges) | IAM-enabled | `toolchain` |
 | Watsonx.data | IAM-enabled | `lakehouse` |
 {: caption="Services that are compatible with service references." caption-side="top"}
