@@ -3,7 +3,7 @@
 copyright:
 
   years: 2020, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: troubleshoot context-based restrictions, VPC, public endpoint
 
@@ -15,7 +15,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Why is my rule for all endpoint types from VPC not working as expected?
+# Why isn't my {{site.data.keyword.cloud_notm}} VPC rule for all endpoint types working?
 {: #troubleshoot-cbr-vpc-public-endpoint}
 {: troubleshoot}
 

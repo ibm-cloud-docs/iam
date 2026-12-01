@@ -3,7 +3,7 @@
 copyright:
 
   years: 2023, 2026
-lastupdated: "2026-03-20"
+lastupdated: "2026-12-01"
 
 keywords: login session, end login session, monitor session, your login session, end all login sessions
 
@@ -13,7 +13,7 @@ subcollection: iam
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Monitoring your login sessions
+# Monitoring your {{site.data.keyword.cloud_notm}} login sessions
 {: #monitor-your-session}
 
 When you log in to the {{site.data.keyword.cloud}} console or {{site.data.keyword.cloud_notm}} command-line interface by using a user ID, a login session is created. You can review your active and expired login sessions on the [Login sessions page](/user/sessions){: external}. You can also end an individual session or all active sessions if a login-related credential, such as a refresh token or an {{site.data.keyword.cloud_notm}} Identity and Access Management (IAM) cookie, is compromised.

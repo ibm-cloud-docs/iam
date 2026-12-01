@@ -3,7 +3,7 @@
 copyright:
 
   years: 2018, 2026
-lastupdated: "2026-03-20"
+lastupdated: "2026-12-01"
 
 keywords: user state, user status, change user status, update user status
 
@@ -13,7 +13,7 @@ subcollection: iam
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Updating a user's status
+# Updating a user's status in {{site.data.keyword.cloud_notm}}
 {: #status}
 
 The status for a user depends on if the user accepted their invitation to join the account, if they're a VPN-only user, or if the administrator set the user as a disabled classic infrastructure user.

@@ -3,7 +3,7 @@
 copyright:
 
   years: 2018, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: user list visibility, users page setting, user view access, limit access to users list, user list access, parent user, update parent, restrict user list, classic infrastructure hierarchy, IAM user visibility, account user visibility, manage user visibility
 
@@ -13,7 +13,7 @@ subcollection: iam
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Controlling user visibility
+# Controlling user visibility in {{site.data.keyword.cloud_notm}}
 {: #iam-user-setting}
 
 Control user visibility in your {{site.data.keyword.cloud_notm}} account by using the user list visibility setting and managing classic infrastructure parent user relationships.

@@ -3,7 +3,7 @@
 copyright:
 
   years: 2019, 2026
-lastupdated: "2026-03-31"
+lastupdated: "2026-12-01"
 
 keywords: public access, anonymous access, users, service IDs, public access group, enable, disable, manage, IAM
 
@@ -272,7 +272,7 @@ fmt.Println(string(b))
 {: go}
 {: codeblock}
 
-For more information, see [Create a policy](https://cloud.ibm.com/apidocs/iam-policy-management?code=go#create-policy){: external}.
+For more information, see [Create a policy](/docs/apis/iam-policy-management?code=go#create-policy).
 
 ## Disabling public access to resources
 {: #disable-public-access}

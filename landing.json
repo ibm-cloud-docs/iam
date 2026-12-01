@@ -2,7 +2,7 @@
   "version": 2,
   "title": "Identity and Access Management docs",
   "introduction": "Secure your IBM Cloud resources with comprehensive identity and access management. Control who has access to your resources, manage authentication methods, implement context-based restrictions, and ensure compliance with enterprise security requirements.",
-  "product_page": "https://www.ibm.com/products/identity-and-access-management",
+  "product_page": "https://www.ibm.com/products",
   "console_page": "/iam",
   "section_topics": {
     "links": [
@@ -32,14 +32,14 @@
     {
       "title": "Introducing trusted profiles for IBM Cloud",
       "description": "Learn how trusted profiles enable you to grant access to compute resources without managing credentials.",
-      "href": "https://www.ibm.com/blog/announcement/introducing-trusted-profiles-for-ibm-cloud",
+      "href": "https://www.ibm.com/new",
       "type": "blog",
       "recommended": true
     },
     {
       "title": "Context-based restrictions for enhanced security",
       "description": "Discover how to use context-based restrictions to define and enforce access restrictions based on network location and other contexts.",
-      "href": "https://www.ibm.com/blog/announcement/context-based-restrictions",
+      "href": "https://www.ibm.com/new",
       "type": "blog"
     }
   ],

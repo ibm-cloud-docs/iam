@@ -3,7 +3,7 @@
 copyright:
 
   years: 2021, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: troubleshoot service instances access, IAM access policy issue, access management tags, access group membership, instance level permissions, context-based restrictions access, IAM role assignment, service instance access denied, resource access troubleshooting
 
@@ -15,7 +15,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Why can't a user in my account access all instances of a service?
+# Why can't a user access all instances of an {{site.data.keyword.cloud_notm}} service?
 {: #troubleshoot-instances}
 {: troubleshoot}
 {: support}

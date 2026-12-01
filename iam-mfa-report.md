@@ -3,7 +3,7 @@
 copyright:
 
   years: 2023, 2026
-lastupdated: "2026-03-31"
+lastupdated: "2026-12-01"
 
 keywords: MFA, MFA status, fulfill MFA, multifactor authentication, MFA requirement, MFA report
 
@@ -13,7 +13,7 @@ subcollection: iam
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Identifying a user's MFA status
+# Identifying a user's {{site.data.keyword.cloud_notm}} MFA status
 {: #id-user-mfa}
 
 The first time that users log in to your account after you [enable multifactor authentication (MFA)](/docs/iam?topic=iam-enablemfa), they must set up their authentication factors. Otherwise, your account is subject to security vulnerabilities and attacks. You can identify the users in your account who don't meet your MFA requirements by generating an MFA status report.

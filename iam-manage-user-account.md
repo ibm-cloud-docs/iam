@@ -2,7 +2,7 @@
 copyright:
 
   years: 2015, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: invite, invite users, invitation access, vpn-only user, remove user, delete user, IBMid change, credentials, ID, new ID
 
@@ -11,7 +11,7 @@ subcollection: iam
 ---
 {{site.data.keyword.attribute-definition-list}}
 
-# Managing users in an account
+# Managing users in an {{site.data.keyword.cloud_notm}} account
 {: #iamuserinv}
 
 Use {{site.data.keyword.Bluemix}} Identity and Access Management (IAM) to manage users in your account. You can invite users, cancel invitations, remove a user from an account, or update a user's IBMid.

@@ -3,7 +3,7 @@
 copyright:
 
   years: 2020, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: troubleshoot service ID access, manage service ID permissions, service ID administrator policy, IAM Identity service access, service ID access denied, unable to manage service ID, service ID policy revoked
 
@@ -15,7 +15,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Why can't I manage a service ID that I created and previously had access to?
+# Why can't I manage a service ID that I created in {{site.data.keyword.cloud_notm}}?
 {: #troubleshoot-serviceid-access}
 {: troubleshoot}
 {: support}
