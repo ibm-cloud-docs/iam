@@ -3,7 +3,7 @@
 copyright:
 
   years: 2019, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: deprecated SAML federation, SoftLayer SAML federation, identity provider configuration, delete SAML IdP, edit SAML IdP, IBMid federation, legacy SAML identity provider, IAM identity providers
 
@@ -13,7 +13,7 @@ subcollection: iam
 
 {{site.data.keyword.attribute-definition-list}}
     
-# Managing deprecated SAML federation
+# Managing deprecated SAML federation in {{site.data.keyword.cloud_notm}}
 {: #saml-federation}
 
 Learn how to view, edit, or delete a deprecated SAML identity provider (IdP) configuration from your {{site.data.keyword.cloud_notm}} account.

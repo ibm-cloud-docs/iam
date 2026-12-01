@@ -2,7 +2,7 @@
 
 copyright:
   years: 2020, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: troubleshoot user access, check assigned access, view IAM permissions, my access policies, access group access, check roles, verify account access, IAM access troubleshooting, account permissions
 
@@ -14,7 +14,7 @@ content-type: troubleshoot
 
 {{site.data.keyword.attribute-definition-list}}
 
-# How do I know what access I am assigned?
+# How do I know what {{site.data.keyword.cloud_notm}} access I am assigned?
 {: #troubleshoot-myaccess}
 {: troubleshoot}
 {: support}

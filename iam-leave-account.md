@@ -3,7 +3,7 @@
 copyright:
 
   years: 2019, 2026
-lastupdated: "2026-11-10"
+lastupdated: "2026-12-01"
 
 keywords: leaving an account, account membership, remove myself from an account, leave IBM Cloud account, delete account membership, remove user from account, exit account, leave organization
 
@@ -13,7 +13,7 @@ subcollection: iam
 
 {{site.data.keyword.attribute-definition-list}}
 
-# Leaving an account
+# Leaving an {{site.data.keyword.cloud_notm}} account
 {: #account-membership}
 
 Learn how to leave an {{site.data.keyword.cloud_notm}} account when you are a member of multiple accounts and understand the impact on your account data, policies, and API keys.
