@@ -2,9 +2,9 @@
 copyright:
 
   years: 2020, 2026
-lastupdated: "2026-05-06"
+lastupdated: "2026-12-03"
 
-keywords: identity provider, IdP, App ID, IAM, integration, IdP SSO, third-party authentication, dynamic rules, external identity provider, single sign on
+keywords: identity provider, IdP, App ID, IAM, integration, IdP SSO, third-party authentication, dynamic rules, external identity provider, single sign on, migrate App ID, App ID migration
 
 subcollection: iam
 
@@ -218,6 +218,8 @@ If you have no IAM IdP references in your account, you must enable the login set
 
 Your IdP reference is now available on the Identity providers list and the realm ID is generated automatically as the value that represents your IAM IdP in {{site.data.keyword.cloud_notm}}.
 {: note}
+
+
 
 ## Federating with IBMid
 {: #federate-ibmid}
