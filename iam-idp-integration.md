@@ -2,9 +2,9 @@
 copyright:
 
   years: 2020, 2026
-lastupdated: "2026-05-06"
+lastupdated: "2026-12-03"
 
-keywords: identity provider, IdP, App ID, IAM, integration, IdP SSO, third-party authentication, dynamic rules, external identity provider, single sign on
+keywords: identity provider, IdP, App ID, IAM, integration, IdP SSO, third-party authentication, dynamic rules, external identity provider, single sign on, migrate App ID, App ID migration
 
 subcollection: iam
 
@@ -218,6 +218,116 @@ If you have no IAM IdP references in your account, you must enable the login set
 
 Your IdP reference is now available on the Identity providers list and the realm ID is generated automatically as the value that represents your IAM IdP in {{site.data.keyword.cloud_notm}}.
 {: note}
+
+### Migrating an {{site.data.keyword.appid_short}} IdP to the {{site.data.keyword.cloud_notm}} SAML SP
+{: #migrate-appid-saml}
+
+You can migrate federated users and settings from an {{site.data.keyword.appid_short}} instance to the {{site.data.keyword.cloud_notm}} SAML service provider (SP) directly from the **Identity providers** page. Migration is available for IdPs that have the type {{site.data.keyword.appid_short}}.
+
+#### Before you begin
+{: #migrate-appid-saml-prereqs}
+
+Before you begin the migration, make sure that you meet the following prerequisites:
+* **Required access:** You must be the account owner or be assigned the Administrator or Operator role on the [IAM Identity Service](/docs/iam?topic=iam-account-services#identity-service-account-management), as well as the Operator role or higher on the {{site.data.keyword.appid_short}} instance.
+* **IdP administrator access:** You need administrator access to your corporate SAML 2.0 identity provider to configure the SAML application, upload the {{site.data.keyword.cloud_notm}} SAML SP metadata, and export your IdP metadata.
+
+#### Scope of the migration
+{: #migrate-appid-saml-scope}
+
+When you migrate an IdP from {{site.data.keyword.appid_short}} to the {{site.data.keyword.cloud_notm}} SAML SP:
+
+* **What carries over automatically:**
+  * The IdP reference details, such as the IdP name, realm ID, and login URL.
+  * Existing user memberships, access groups, assigned IAM access policies, and trusted profile associations.
+  * Dynamic rules in access groups and trust relationships in trusted profiles that reference the realm ID.
+* **What you must re-enter and configure:**
+  * SAML service provider and identity provider metadata (downloading {{site.data.keyword.cloud_notm}} SP metadata and uploading your IdP metadata).
+  * Advanced SAML settings (such as request and response signing requirements).
+  * Attribute assertion mappings from your IdP to required IAM claims (`email`, `username`, `firstname`, `lastname`) and any custom attributes.
+
+
+The following table describes the actions that you can take for each IdP in the **Available actions** column on the **Identity providers** page.
+
+| Action | Description |
+|--------|-------------|
+| **Migrate** | Starts the migration for an {{site.data.keyword.appid_short}} IdP that isn't yet migrated. |
+| **Continue** | Resumes a migration at the step where you stopped. This action is also available for an IdP whose configuration is still pending. |
+{: caption="Actions available for IdPs on the Identity providers page" caption-side="bottom"}
+
+To view the login URL for an IdP, hover over the IdP name.
+{: tip}
+
+#### Configuring the migration
+{: #migrate-appid-saml-configure}
+
+You can configure and initiate the migration from the {{site.data.keyword.cloud_notm}} console without disrupting ongoing user logins.
+
+To configure the migration, complete the following steps:
+
+1. Go to **Manage** > **Access (IAM)** > **Identity providers** in the {{site.data.keyword.cloud_notm}} console.
+1. In the row for the {{site.data.keyword.appid_short}} IdP that you want to migrate, click **Migrate**.
+1. Review the IdP details, including the name, the realm ID, and the {{site.data.keyword.appid_short}} instance.
+1. Select the **User agreement** checkbox to confirm that you read and agree to the user agreement, and click **Continue**.
+
+A page opens where you reconfigure your IdP in {{site.data.keyword.cloud_notm}} SAML. The steps are similar to [Enabling and connecting your identity provider with the {{site.data.keyword.cloud_notm}} SAML SP](/docs/iam?topic=iam-ibm-idp-integration#cloud-sp-idp).
+
+You must re-enter your IdP configuration, including the identity provider details and assertion mappings. Keep the following requirements in mind as you configure SAML:
+* Complete a successful verification step to test the SAML connection before you can proceed to the next step.
+* Ensure that your assertion mappings are correctly configured and tested so that required IAM claims (such as email, username, first name, and last name) map accurately from your IdP assertions. For more information, see [Mapping IdP assertions to IAM claims](/docs/iam?topic=iam-ibm-idp-integration#assertion-mapping).
+* Users can continue to log in with {{site.data.keyword.appid_short}} while you complete these configuration steps.
+
+#### Finalizing a migration
+{: #migrate-appid-saml-finalize}
+
+After you reconfigure your IdP, you can start the transition process to test and finalize the migration. You can roll back (undo) the migration at any time while the IdP is in the **Executed** state, until you permanently finalize it.
+
+1. Go to **Manage** > **Access (IAM)** > **Identity providers** in the {{site.data.keyword.cloud_notm}} console.
+1. Select the migrated IdP.
+
+   User logins are temporarily unavailable while the transition is in progress. The **Undo** action becomes available only after the transition process completes.
+   {: important}
+
+1. In the **Finalize migration** section, click **Start** to begin the transition process. This process might take several minutes to complete.
+
+   When the transition is complete, the status of the IdP changes to **Executed**. In this state, authentication uses the new SAML IdP configuration.
+
+1. Test your SAML configuration by sharing the IdP login URL with test users or account administrators in your organization. Verify that authentication succeeds and that user attributes, access groups, and trusted profiles work as expected.
+
+   It is recommended to remain in the **Executed** state for a validation period before you finalize the migration. If you encounter any authentication or access issues, you can roll back to {{site.data.keyword.appid_short}} authentication by clicking **Undo**. For more information, see [Rolling back a migration](#migrate-appid-saml-rollback).
+   {: tip}
+
+1. When you are confident in your SAML configuration and ready to finish the migration, select the checkbox to confirm that you want to permanently finalize the migration.
+1. Click **Complete migration**. The status of the IdP changes to **Active**.
+
+   Completing the migration is permanent and cannot be undone or rolled back. After you click **Complete migration**, you can no longer revert to {{site.data.keyword.appid_short}} authentication.
+   {: important}
+
+If the migration or transition fails, an error message is displayed on the **Identity providers** page in the {{site.data.keyword.cloud_notm}} console. Review the error message details, resolve the issue in your SAML or IdP configuration, and try again.
+
+#### Rolling back a migration
+{: #migrate-appid-saml-rollback}
+
+After the transition process finishes and the IdP is in the **Executed** state, the **Undo** action becomes available. If you encounter issues while testing your SAML configuration, you can roll back the migration to return the IdP to {{site.data.keyword.appid_short}} authentication so users can continue logging in while you resolve any configuration issues.
+
+1. Go to **Manage** > **Access (IAM)** > **Identity providers** in the {{site.data.keyword.cloud_notm}} console.
+1. Select the IdP that is in the **Executed** state.
+1. In the **Finalize migration** section, click **Undo**.
+1. Confirm that you want to undo the transition and revert to {{site.data.keyword.appid_short}}. The IdP reverts to {{site.data.keyword.appid_short}} authentication, and you can update your SAML settings and restart the transition when you're ready.
+
+#### Continuing a migration
+{: #migrate-appid-saml-continue}
+
+If you navigate away, close the page, or stop the migration before it is finished, you can resume at any time. Go to **Manage** > **Access (IAM)** > **Identity providers** in the {{site.data.keyword.cloud_notm}} console and click **Continue** in the **Available actions** column to resume at the step where you stopped.
+
+#### Canceling a migration
+{: #migrate-appid-saml-cancel}
+
+You can cancel a migration that is in progress. When you cancel, the IdP returns to the **Migrate** state and you can start the migration again later.
+
+1. Go to **Manage** > **Access (IAM)** > **Identity providers** in the {{site.data.keyword.cloud_notm}} console.
+1. In the row for the IdP that is in migration, click **Continue**.
+1. Click **Cancel migration**.
+1. In the **Cancel migration** window, select the checkbox to confirm that canceling the migration discards any migration changes, and then click **Cancel migration**. The status of the IdP changes to **Migrate**.
 
 ## Federating with IBMid
 {: #federate-ibmid}
