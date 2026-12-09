@@ -3,7 +3,7 @@
 copyright:
 
   years: 2015, 2026
-lastupdated: "2023-02-23"
+lastupdated: "2026-12-09"
 
 keywords: IAM access, access policy, IAM roles, platform management roles, service access roles, types of access policies, granular access, attribute-based, resource-level
 
@@ -59,9 +59,22 @@ If you want to enable a user full administrator access to complete the [account 
 
 You can assign access to a group of services so that you need only a single policy to assign access to multiple services. This way, you decrease the number of policies in your account and reduce the time and effort to manage access.
 
-* **All Identity and Access enabled services**: All catalog services that use IAM for access management.
+* **All Identity and Access enabled services**: All catalog services that use IAM for access management. A policy on this group applies to every IAM-enabled service in the scope of the policy, including instances that you create later. For more information, see [Understanding the access that a group of services provides](/docs/iam?topic=iam-iamusermanpol#service-groupings-access).
 * **All Account Management services**: Platform services, such as billing and usage, license and entitlements, enterprises, and more. For more information, see [Assigning access to account management services](/docs/iam?topic=iam-account-services&interface=ui#account-management-actions-roles).
    * **All IAM Account Management services**: A subset of account management services that includes the IAM platform services IAM Identity, IAM Access Management, IAM Users, IAM Groups, and future IAM services.
+
+#### Understanding the access that a group of services provides
+{: #service-groupings-access}
+
+When you assign a role on a group of services, the user, service ID, or access group is given all of the actions that each service in the group maps to that role. The role isn't limited to the service that you use most often. For example, a policy for **All Identity and Access enabled services** with the **Reader** service role gives read access to all resources in every IAM-enabled service in the scope of the policy. The actions that the Reader role includes are defined separately by each service. Review the actions for each service to understand what the role allows.
+
+The following examples show how a policy on **All Identity and Access enabled services** affects the access that is granted:
+
+* The **Viewer** platform role allows a user to view all service instances in the scope of the policy, and to view the credentials for those instances. For more information, see [Platform management roles](/docs/iam?topic=iam-userroles#platformroles).
+* The **Reader** service role allows a user to complete the read actions that each service defines for the Reader role. For example, in {{site.data.keyword.keymanagementserviceshort}}, the Reader role includes listing keys, and wrapping, unwrapping, and rewrapping data with any key in an instance. In other services, the Reader role might allow a user to view or download stored data. For more information, see [IAM roles and actions](/docs/iam?topic=iam-iam-service-roles-actions).
+
+A policy on a group of services applies to all instances of each service in the scope that you select, which can include sensitive resources such as encryption keys, secrets, and stored data. To avoid giving users more access than they need, assign roles on a specific service, a resource group, or a specific service instance instead of on **All Identity and Access enabled services**. If you must assign a policy on this group, select only the roles that the user needs, and limit the scope of the policy to a resource group when possible.
+{: important}
 
 ## Assigning {{site.data.keyword.cloud_notm}} access policies
 {: #policy-details}

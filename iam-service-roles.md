@@ -3,7 +3,7 @@
 copyright:
 
   years: 2019, 2026
-lastupdated: "2026-11-04"
+lastupdated: "2026-12-09"
 
 keywords: service iam roles, service iam actions, account management roles, iam roles
 
@@ -24,6 +24,9 @@ The following tables provide data from the individual IAM-enabled services that 
 Each service has custom actions that they define and map to platform and service roles that you can use to assign access by creating an IAM access policy. If you are trying to assign access and an existing role doesn't fit your needs, you can create a [custom role](/docs/iam?topic=iam-custom-roles) that combines any number of actions that are available for a given service.
 
 For more information about assigning access for each service, check out the documentation for the service that you're using.
+
+If you assign a role on a group of services, such as **All Identity and Access enabled services**, the user is given all of the actions that are mapped to that role in every service in the scope of the policy. For example, the Reader role on {{site.data.keyword.keymanagementserviceshort}} includes actions to list keys and to wrap and unwrap data. Review the actions that are listed for each service before you assign a role on a group of services. For more information, see [Understanding the access that a group of services provides](/docs/iam?topic=iam-iamusermanpol#service-groupings-access).
+{: important}
 
 
 
