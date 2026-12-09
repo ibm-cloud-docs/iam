@@ -3,7 +3,7 @@
 copyright:
 
   years: 2015, 2026
-lastupdated: "2026-05-06"
+lastupdated: "2026-12-09"
 
 keywords: IAM access, access policy, IAM roles, platform management roles, service access roles, types of access policies, custom roles, permissions
 
@@ -80,6 +80,9 @@ Service access roles enable users to be assigned different levels of permission 
 
 The actions that can be taken based on each assigned role vary based on the service that you selected for the policy. Not all services use these types of roles. See the documentation for the service for more details.
 {: note}
+
+Each service defines the actions that are mapped to its service access roles, so the same role name can allow different actions in different services. For example, the Reader role in {{site.data.keyword.keymanagementserviceshort}} allows a user to list keys and to wrap and unwrap data. The Reader role in {{site.data.keyword.objectstorageshort}} allows a user to list and download objects. If you assign a service access role on a group of services, such as **All Identity and Access enabled services**, the user is given the actions for that role in every service in the scope of the policy. For more information, see [Understanding the access that a group of services provides](/docs/iam?topic=iam-iamusermanpol#service-groupings-access).
+{: important}
 
 | Service access role | Actions                                                                                       | Example actions for {{site.data.keyword.objectstorageshort}} service |
 |---------------------|-----------------------------------------------------------------------------------------------|----------------------------------------------------------------------|
